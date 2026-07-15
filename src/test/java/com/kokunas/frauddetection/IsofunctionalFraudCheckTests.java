@@ -106,4 +106,20 @@ public class IsofunctionalFraudCheckTests {
         assertTrue(body.contains("ALTO"));
         assertTrue(body.contains("Rechazado"));
     }
+
+    @Test
+    public void jsonApiReturnsStructuredResult() throws Exception {
+        HttpPost post = new HttpPost(BASE_URL + "/api/fraudCheck");
+        List<NameValuePair> params = new ArrayList<>();
+        params.add(new BasicNameValuePair("customerNif", "12345678A"));
+        params.add(new BasicNameValuePair("transactionType", "TRANSFER"));
+        params.add(new BasicNameValuePair("amount", "500.00"));
+        post.setEntity(new UrlEncodedFormEntity(params));
+        try (CloseableHttpResponse response = client.execute(post)) {
+            assertEquals(200, response.getStatusLine().getStatusCode());
+            String body = EntityUtils.toString(response.getEntity());
+            assertTrue(body.contains("\"riskLevel\":\"LOW\""));
+            assertTrue(body.contains("\"approved\":true"));
+        }
+    }
 }

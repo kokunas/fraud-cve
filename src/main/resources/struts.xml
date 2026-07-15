@@ -23,4 +23,16 @@
         </action>
 
     </package>
+
+    <!-- JSON API consumed by bankdemo (java-app-cve) before approving a
+         mortgage application or transfer - see FraudCheckClient there. -->
+    <package name="frauddetection-api" extends="json-default" namespace="/api">
+        <action name="fraudCheck" class="com.kokunas.frauddetection.action.FraudCheckAction" method="execute">
+            <result name="success" type="json">
+                <param name="includeProperties">
+                    fraudScore,riskLevel,approved
+                </param>
+            </result>
+        </action>
+    </package>
 </struts>

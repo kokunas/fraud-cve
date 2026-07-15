@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fraud-cve
+  namespace: banco-kokunas
+  labels:
+    app.kubernetes.io/name: fraud-cve
+    app.kubernetes.io/part-of: banco-kokunas
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: fraud-cve
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
